@@ -36,7 +36,9 @@
       select.addEventListener('change', function () {
         mode = select.value;
         try { localStorage.setItem('color-theme', mode); } catch (_) {}
-        apply();
+        if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.startViewTransition(apply);
+        } else { apply(); }
       });
     }
     apply();

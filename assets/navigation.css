@@ -1,0 +1,83 @@
+/* A quiet icon dock on desktop, a compact glass menu on small screens. */
+.dock-symbol { width:21px; height:21px; flex-shrink:0; }
+:root[data-nav="dock"] body { padding-left:88px; }
+:root[data-nav="dock"] main.wrap { padding-top:32px; }
+:root[data-nav="dock"] .mobile-header,:root[data-nav="dock"] .menu-toggle,:root[data-nav="dock"] .nav-scrim { display:none; }
+:root[data-nav="dock"] .site-header { position:fixed; left:16px; top:16px; bottom:auto; width:66px; height:auto; margin:0; border:1px solid var(--glass-edge); border-radius:24px; background:linear-gradient(135deg,var(--glass-tint),transparent),var(--glass); box-shadow:var(--surface-shadow); z-index:55; overflow:visible; clip-path:none; opacity:1; visibility:visible; transform:none; }
+:root[data-nav="dock"] .site-header .header-inner { display:flex; flex-direction:column; align-items:center; width:100%; height:auto; min-height:0; margin:0; gap:0; padding:15px 10px; }
+:root[data-nav="dock"] .site-header .brand { display:flex; position:relative; align-items:center; justify-content:center; width:42px; height:42px; margin:0 0 12px; padding:0; gap:0; }
+:root[data-nav="dock"] .site-header .brand-mark.original-mark { width:29px; height:29px; border-radius:8px; flex-shrink:0; }
+:root[data-nav="dock"] .site-header .brand-mark.original-mark img { width:205%; height:136.667%; left:-55%; top:-17.5%; }
+:root[data-nav="dock"] .sidebar-label { display:none; }
+:root[data-nav="dock"] .site-header nav { display:flex; flex-direction:column; width:42px; margin:0; gap:8px; }
+:root[data-nav="dock"] .site-header nav a { position:relative; display:flex; justify-content:center; align-items:center; width:42px; height:42px; padding:0; margin:0; border:0; border-radius:15px; font:13px/1.5 var(--ui); color:var(--muted); transition:transform .45s var(--ease),color .25s; }
+:root[data-nav="dock"] .site-header nav a::before { display:none; }
+:root[data-nav="dock"] .nav-indicator { border-radius:15px; }
+:root[data-nav="dock"] .site-header nav a:hover,:root[data-nav="dock"] .sidebar-resources a:hover,:root[data-nav="dock"] .contact-trigger:hover { transform:scale(1.13); color:var(--ink); }
+:root[data-nav="dock"] .nav-text { position:absolute; z-index:65; left:calc(100% + 20px); top:50%; transform:translate(-6px,-50%); padding:8px 13px; font:12px/1.5 var(--ui); letter-spacing:0; color:var(--ink); background:var(--glass-solid); border:1px solid var(--glass-edge); box-shadow:var(--surface-shadow); border-radius:12px; white-space:nowrap; opacity:0; visibility:hidden; pointer-events:none; transition:opacity .22s,transform .4s var(--ease),visibility .25s; }
+:root[data-nav="dock"] .site-header a:hover>.nav-text,:root[data-nav="dock"] .site-header a:focus-visible>.nav-text { opacity:1; visibility:visible; transform:translate(0,-50%); }
+:root[data-nav="dock"] .sidebar-resources { display:flex; flex-direction:column; align-items:center; width:42px; gap:8px; margin:13px 0 0; padding:13px 0 0; border-top:1px solid var(--line); }
+:root[data-nav="dock"] .sidebar-resources a { position:relative; display:flex; align-items:center; justify-content:center; width:42px; height:36px; padding:0; margin:0; border-radius:999px; background:linear-gradient(140deg,var(--glass-tint),transparent),var(--glass); box-shadow:inset 0 1px 1px var(--highlight),0 3px 9px var(--depth); border:1px solid var(--glass-edge); color:var(--blue); }
+:root[data-nav="dock"] .sidebar-resources .dock-symbol { width:18px; height:18px; }
+:root[data-nav="dock"] .sidebar-contact { width:42px; margin:9px 0 0; padding:0; }
+:root[data-nav="dock"] .contact-trigger { position:relative; display:flex; align-items:center; justify-content:center; width:42px; height:42px; margin:0; padding:0; border:0; border-radius:15px; color:var(--muted); background:transparent; transition:transform .45s var(--ease),color .25s; }
+:root[data-nav="dock"] .contact-trigger .nav-text { display:none; }
+:root[data-nav="dock"] .contact-popover { left:calc(100% + 20px); bottom:-7px; width:270px; padding:18px; gap:12px; transform:translateX(-6px); opacity:0; visibility:hidden; }
+:root[data-nav="dock"] .contact-popover a { font:12px/1.6 var(--ui); }
+:root[data-nav="dock"] .sidebar-contact.is-open .contact-popover { opacity:1; visibility:visible; transform:none; }
+:root[data-nav="dock"] .site-header .theme-control { position:relative; display:flex; justify-content:center; align-items:center; width:42px; height:47px; padding:12px 0 0; margin:10px 0 0; border:0; border-top:1px solid var(--line); }
+:root[data-nav="dock"] .theme-symbol { font-size:23px; pointer-events:none; }
+:root[data-nav="dock"] .site-header .theme-control select { position:absolute; inset:8px 0 0; width:100%; height:38px; opacity:0; cursor:pointer; }
+:root[data-nav="dock"] .theme-control:focus-within { outline:2px solid var(--blue); outline-offset:3px; border-radius:10px; }
+@media(max-width:959px) {
+  :root[data-nav="dock"] body { padding-left:0; }
+  :root[data-nav="dock"] main.wrap { padding-top:95px; }
+  :root[data-nav="dock"] .mobile-header { display:flex; position:fixed; top:12px; left:16px; right:16px; height:60px; padding:0 17px; align-items:center; justify-content:space-between; gap:15px; z-index:60; border:1px solid var(--glass-edge); border-radius:21px; background:var(--glass); box-shadow:var(--surface-shadow); backdrop-filter:blur(28px) saturate(145%); -webkit-backdrop-filter:blur(28px) saturate(145%); }
+  :root[data-nav="dock"] .mobile-header .brand { display:flex; align-items:center; gap:10px; font:20px/1.2 var(--serif); white-space:nowrap; }
+  :root[data-nav="dock"] .mobile-header .brand-mark.original-mark { width:28px; height:28px; border-radius:8px; }
+  :root[data-nav="dock"] .mobile-header .brand-mark.original-mark img { width:205%; height:136.667%; left:-55%; top:-17.5%; }
+  :root[data-nav="dock"] .menu-toggle { display:flex; flex-direction:column; align-items:center; justify-content:center; flex-shrink:0; gap:6px; width:33px; height:33px; border:1px solid var(--glass-line); border-radius:11px; background:var(--glass); color:var(--ink); cursor:pointer; }
+  :root[data-nav="dock"] .menu-toggle span { display:block; width:15px; height:1px; background:currentColor; transition:transform .4s var(--ease); }
+  :root[data-nav="dock"].nav-open .menu-toggle span:first-child { transform:translateY(3.5px) rotate(45deg); }
+  :root[data-nav="dock"].nav-open .menu-toggle span:last-child { transform:translateY(-3.5px) rotate(-45deg); }
+  :root[data-nav="dock"] .site-header { left:16px; top:84px; width:252px; height:auto; max-width:calc(100% - 32px); max-height:calc(100svh - 102px); border-radius:25px; opacity:0; visibility:hidden; transform:translateY(-12px) scale(.97); transform-origin:top left; transition:opacity .25s,transform .5s var(--ease),visibility .3s; }
+  :root[data-nav="dock"].nav-open .site-header { opacity:1; visibility:visible; transform:none; }
+  :root[data-nav="dock"] .site-header .header-inner { align-items:stretch; padding:23px 18px 21px; }
+  :root[data-nav="dock"] .site-header .brand { display:none; }
+  :root[data-nav="dock"] .sidebar-label { display:block; margin:0 13px 14px; font:10px/1.5 var(--ui); letter-spacing:.12em; }
+  :root[data-nav="dock"] .site-header nav { width:100%; gap:7px; }
+  :root[data-nav="dock"] .site-header nav a { justify-content:flex-start; gap:12px; width:100%; height:auto; padding:12px 13px; border-radius:14px; }
+  :root[data-nav="dock"] .nav-indicator { border-radius:14px; }
+  :root[data-nav="dock"] .nav-text { display:block; position:static; opacity:1; visibility:visible; transform:none!important; padding:0; margin:0; background:none; border:0; border-radius:0; box-shadow:none; font:14px/1.5 var(--ui); color:inherit; }
+  :root[data-nav="dock"] .sidebar-resources { display:grid; grid-template-columns:1fr 1fr; width:100%; gap:10px; margin-top:18px; padding-top:19px; }
+  :root[data-nav="dock"] .sidebar-resources a { width:auto; height:auto; padding:10px 8px; gap:7px; }
+  :root[data-nav="dock"] .sidebar-resources .nav-text { font-size:12px; }
+  :root[data-nav="dock"] .sidebar-contact { width:100%; margin:9px 0 0; padding-top:13px; }
+  :root[data-nav="dock"] .contact-trigger { justify-content:flex-start; width:100%; padding:10px 13px; gap:12px; height:auto; }
+  :root[data-nav="dock"] .contact-trigger .nav-text { display:block; }
+  :root[data-nav="dock"] .contact-popover { left:0; bottom:calc(100% - 14px); width:100%; padding:18px 14px; transform:translateY(6px); }
+  :root[data-nav="dock"] .contact-popover a { font-size:11px; }
+  :root[data-nav="dock"] .site-header .theme-control { justify-content:flex-start; gap:10px; width:auto; height:auto; margin:16px 13px 0; padding-top:16px; }
+  :root[data-nav="dock"] .site-header .theme-control select { position:static; width:auto; height:auto; opacity:1; font:13px/1.5 var(--ui); }
+  :root[data-nav="dock"] .nav-scrim { display:block; position:fixed; inset:78px 0 0; z-index:50; border:0; background:rgba(13,27,44,.1); backdrop-filter:blur(3px); opacity:0; visibility:hidden; transition:opacity .3s,visibility .3s; }
+  :root[data-nav="dock"].nav-open .nav-scrim { opacity:1; visibility:visible; }
+  :root[data-nav="dock"] .site-header nav a:hover,:root[data-nav="dock"] .sidebar-resources a:hover,:root[data-nav="dock"] .contact-trigger:hover { transform:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  :root[data-nav="dock"] .site-header nav a:hover,:root[data-nav="dock"] .sidebar-resources a:hover,:root[data-nav="dock"] .contact-trigger:hover { transform:none; }
+}
+
+@media(max-width:959px) {
+  :root[data-nav="dock"] .site-header { top:84px; bottom:16px; left:16px; right:auto; width:252px; height:calc(100svh - 100px); max-height:none; max-width:calc(100% - 32px); border-radius:25px; transform:translateX(calc(-100% - 36px)); transition:opacity .4s var(--ease),transform .65s var(--ease),visibility .6s; }
+  :root[data-nav="dock"].nav-open .site-header { opacity:1; visibility:visible; transform:none; }
+  :root[data-nav="dock"] .site-header .header-inner { height:100%; padding:24px 18px; }
+  :root[data-nav="dock"] .sidebar-contact { margin-top:auto; padding-top:22px; }
+  :root[data-nav="dock"] .site-header .theme-control { margin-top:17px; padding-top:18px; }
+  :root[data-nav="dock"].nav-open body { overflow:hidden; }
+}
+
+@media(min-width:960px) {
+  :root[data-nav="dock"] .sidebar-resources a { width:42px; height:42px; border:0; border-radius:15px; background:transparent; box-shadow:none; color:var(--muted); }
+  :root[data-nav="dock"] .sidebar-resources .dock-symbol { width:21px; height:21px; }
+  :root[data-nav="dock"] .sidebar-resources a:hover { background:var(--glass-tint); box-shadow:none; color:var(--ink); }
+}
