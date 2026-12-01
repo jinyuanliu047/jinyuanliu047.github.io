@@ -184,7 +184,8 @@
   function open(show) {
     if (show) {
       var box=picker.getBoundingClientRect();
-      var left=Math.max(16,Math.min(box.left,innerWidth-popup.offsetWidth-16));
+      var preferred=matchMedia('(max-width:640px)').matches?box.left:box.right-popup.offsetWidth;
+      var left=Math.max(16,Math.min(preferred,innerWidth-popup.offsetWidth-16));
       popup.style.left=(left-box.left)+'px';
     }
     picker.classList.toggle('is-open',show);

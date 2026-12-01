@@ -1,17 +1,18 @@
 @font-face { font-family:"Manrope"; src:url("/assets/fonts/Manrope-Variable.ttf") format("truetype"); font-style:normal; font-weight:200 800; font-display:swap; }
 /* Local design preview. Optical glass, editorial typography, one continuous page. */
 :root {
-  --canvas:#eaf0f7; --ink:#203747; --muted:#566a7b; --blue:#215a7b;
-  --line:rgba(69,105,138,.18); --glass:rgba(251,253,255,.38);
-  --glass-solid:#f2f6fb; --glass-edge:rgba(255,255,255,.88);
-  --glass-line:rgba(64,101,139,.15); --glass-tint:rgba(224,237,250,.45);
+  --canvas:#edf2f7; --ink:#1c3344; --muted:#4b6173; --blue:#1f607f;
+  --line:rgba(69,105,138,.18); --glass:rgba(251,253,255,.48);
+  --glass-solid:#f5f8fc; --glass-edge:rgba(255,255,255,.94);
+  --glass-line:rgba(64,101,139,.18); --glass-tint:rgba(224,237,250,.28);
   --highlight:rgba(255,255,255,.94); --inner-shadow:rgba(94,125,160,.10);
-  --depth:rgba(42,76,113,.11); --field-accent:#548eb2;
-  --orb-one:rgba(119,176,224,.34); --orb-two:rgba(181,164,220,.28);
-  --orb-three:rgba(135,201,204,.25); --award:#80603a;
+  --depth:rgba(42,76,113,.09); --field-accent:#386e92;
+  --orb-one:rgba(119,176,224,.23); --orb-two:rgba(181,164,220,.16);
+  --orb-three:rgba(135,201,204,.14); --award:#80603a;
   --ui:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --ease:cubic-bezier(.22,1,.36,1); --radius:32px;
-  --surface-shadow:inset 0 1px 1px var(--highlight),inset 0 -1px 1px var(--inner-shadow),0 16px 48px var(--depth),0 2px 6px rgba(40,70,100,.025);
+  --surface-shadow:inset 0 1px 1px var(--highlight),inset 0 -1px 1px var(--inner-shadow),0 0 0 1px var(--surface-outline,transparent),0 16px 48px var(--depth),0 2px 6px rgba(40,70,100,.025);
+  --surface-outline:rgba(70,105,139,.08);
   color-scheme:light;
 }
 :root[data-theme="dark"] {
@@ -23,6 +24,7 @@
   --depth:rgba(0,5,14,.24); --field-accent:#a5d5f6;
   --orb-one:rgba(56,110,173,.25); --orb-two:rgba(108,80,150,.23);
   --orb-three:rgba(35,122,140,.17); --award:#d9bc8e;
+  --surface-outline:transparent;
   color-scheme:dark;
 }
 * { -webkit-tap-highlight-color:transparent; }
@@ -443,20 +445,20 @@ main.wrap { padding-top:44px; padding-bottom:42px; }
 @media(max-width:640px) { .hero h1 { font-size:clamp(24px,6.2vw,31px); } }
 
 /* A single reading rhythm for the research introduction. */
-#research .section-head { margin-bottom:18px; }
-#research .statement-copy { max-width:78ch; }
+#research .section-head { margin-bottom:16px; }
+#research .statement-copy { max-width:none; }
 #research .statement-copy .research-statement {
-  max-width:none; margin:0; font:19px/1.75 var(--serif);
-  letter-spacing:0; color:var(--ink); text-wrap:pretty;
+  max-width:none; margin:0; font:18px/1.6 var(--serif);
+  letter-spacing:0; color:var(--ink); text-wrap:balance;
 }
 #research .statement-copy .research-statement + .research-statement { margin-top:14px; color:var(--muted); }
-#research .collaboration-note { margin:18px 0 0; font:15px/1.6 var(--serif); color:var(--blue); }
-.collaboration-note { display:flex; align-items:center; flex-wrap:wrap; gap:10px 15px; }
+#research .collaboration-note { margin:18px 0 0; padding-top:14px; border-top:1px solid var(--line); font:17px/1.5 var(--serif); color:var(--blue); }
+.collaboration-note { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px 20px; }
 .collaboration-email-picker { position:relative; z-index:5; flex:none; }
-.collaboration-email-trigger { display:inline-flex; align-items:center; gap:9px; padding:7px 13px; border:1px solid var(--glass-edge); border-radius:999px; background:var(--glass); box-shadow:inset 0 1px 1px var(--highlight),0 3px 10px var(--depth); color:var(--blue); font:12px/1.5 var(--ui); cursor:pointer; }
+.collaboration-email-trigger { display:inline-flex; align-items:center; gap:9px; padding:7px 13px; border:1px solid var(--glass-edge); border-radius:999px; background:var(--glass); box-shadow:inset 0 1px 1px var(--highlight),0 3px 10px var(--depth); color:var(--blue); font:13px/1.5 var(--ui); cursor:pointer; }
 .collaboration-email-trigger svg { width:13px; height:13px; transition:transform .35s var(--ease); }
 .collaboration-email-picker.is-open .collaboration-email-trigger svg { transform:rotate(180deg); }
-.collaboration-emails { position:absolute; top:calc(100% + 10px); left:0; display:flex; flex-direction:column; gap:4px; width:max-content; max-width:calc(100vw - 32px); padding:10px; border:1px solid var(--glass-edge); border-radius:17px; background:var(--glass-solid); box-shadow:var(--surface-shadow); backdrop-filter:blur(28px); -webkit-backdrop-filter:blur(28px); opacity:0; visibility:hidden; transform:translateY(-5px); transition:opacity .2s,transform .35s var(--ease),visibility .2s; }
+.collaboration-emails { position:absolute; top:calc(100% + 10px); right:0; display:flex; flex-direction:column; gap:4px; width:max-content; max-width:calc(100vw - 32px); padding:10px; border:1px solid var(--glass-edge); border-radius:17px; background:var(--glass-solid); box-shadow:var(--surface-shadow); backdrop-filter:blur(28px); -webkit-backdrop-filter:blur(28px); opacity:0; visibility:hidden; transform:translateY(-5px); transition:opacity .2s,transform .35s var(--ease),visibility .2s; }
 .collaboration-emails::before { content:""; position:absolute; left:0; right:0; bottom:100%; height:12px; }
 .collaboration-emails a { padding:9px 10px; border-radius:9px; font:12px/1.5 var(--ui); text-decoration:none; white-space:nowrap; }
 .collaboration-emails a:hover,.collaboration-emails a:focus-visible { background:var(--glass-tint); }
@@ -475,6 +477,7 @@ main.wrap { padding-top:44px; padding-bottom:42px; }
   .collaboration-emails,.collaboration-email-trigger svg { transition:none; }
 }
 @media(max-width:640px) {
-  #research .statement-copy .research-statement { font-size:17px; }
-  #research .collaboration-note { font-size:14px; }
+  #research .statement-copy .research-statement { font-size:17px; text-wrap:pretty; }
+  #research .collaboration-note { grid-template-columns:1fr; justify-items:start; font-size:16px; }
+  .collaboration-emails { left:0; right:auto; }
 }
