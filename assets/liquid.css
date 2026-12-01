@@ -441,3 +441,17 @@ main.wrap { padding-top:44px; padding-bottom:42px; }
 .hero .chinese-name { font-family:'Standard Kai','Kaiti SC',STKaiti,KaiTi,serif; font-size:.82em; font-weight:400; }
 @media(max-width:959px) { .hero h1 { font-size:clamp(29px,4.2vw,43px); } }
 @media(max-width:640px) { .hero h1 { font-size:clamp(24px,6.2vw,31px); } }
+
+/* A single reading rhythm for the research introduction. */
+#research .section-head { margin-bottom:18px; }
+#research .statement-copy { max-width:78ch; }
+#research .statement-copy .research-statement {
+  max-width:none; margin:0; font:19px/1.75 var(--serif);
+  letter-spacing:0; color:var(--ink); text-wrap:pretty;
+}
+#research .statement-copy .research-statement + .research-statement { margin-top:14px; color:var(--muted); }
+#research .collaboration-note { margin:18px 0 0; font:15px/1.6 var(--serif); color:var(--blue); }
+@media(max-width:640px) {
+  #research .statement-copy .research-statement { font-size:17px; }
+  #research .collaboration-note { font-size:14px; }
+}
