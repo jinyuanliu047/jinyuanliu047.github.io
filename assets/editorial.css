@@ -1,0 +1,92 @@
+@font-face { font-family:"Outfit"; src:url("/assets/fonts/Outfit.ttf") format("truetype"); font-style:normal; font-weight:100 900; font-display:swap; }
+@font-face { font-family:"Albert Sans"; src:url("/assets/fonts/AlbertSans.ttf") format("truetype"); font-style:normal; font-weight:100 900; font-display:swap; }
+:root {
+  --display:"Outfit","Avenir Next",var(--ui);
+  --ui:"Albert Sans","Avenir Next",sans-serif;
+  --name-face:var(--display);
+  --canvas:#e9edf4; --ink:#1e2a41; --muted:#516176; --blue:#315784; --link-hover:#23456e; --warm-accent:#805646;
+  --glass:rgba(251,253,255,.70); --glass-solid:#f4f7fc;
+  --glass-line:rgba(76,95,127,.19); --glass-tint:rgba(192,207,229,.17);
+  --line:rgba(62,83,119,.17); --glass-edge:rgba(255,255,255,.94);
+  --surface-outline:rgba(66,89,131,.12); --inner-shadow:rgba(60,83,119,.11);
+  --orb-one:rgba(125,153,195,.27); --orb-two:rgba(218,166,161,.26);
+  --orb-three:rgba(156,177,202,.12); --depth:rgba(44,64,100,.08);
+  --invitation-ink:#315784; --rose-metal:#996959; --award:#795332;
+}
+:root[data-theme="dark"] {
+  --canvas:#151923; --ink:#f4f0ec; --muted:#c3bfca; --blue:#a9c9f2; --link-hover:#c6ddfa; --warm-accent:#e5b9a5;
+  --glass:rgba(37,41,54,.70); --glass-solid:#302832;
+  --glass-tint:rgba(146,151,177,.08); --glass-line:rgba(194,170,193,.20);
+  --line:rgba(210,187,210,.17); --glass-edge:rgba(231,211,224,.23);
+  --surface-outline:rgba(15,12,17,.2); --inner-shadow:rgba(16,11,20,.25);
+  --orb-one:rgba(84,93,140,.29); --orb-two:rgba(160,100,103,.22);
+  --orb-three:rgba(96,75,115,.16); --depth:rgba(10,6,15,.23);
+  --invitation-ink:#a9c9f2; --rose-metal:#d1a69d; --award:#e5ba95;
+}
+.hero h1 > span:first-child {
+  font:355 1em/1.12 var(--name-face); letter-spacing:-.017em;
+}
+.hero h1 .chinese-name { letter-spacing:.012em; }
+.statement-section .section-head h2,.split-section .section-head h2,.collection-head h2 {
+  font:440 clamp(1.5rem,2.25vw,1.95rem)/1.2 var(--display);
+  letter-spacing:-.025em; color:var(--ink);
+}
+.research-section > h2,.wip > h2 {
+  font:600 .83rem/1.45 var(--ui); letter-spacing:.09em; color:var(--muted);
+}
+.paper h3,.wip h3 { font-family:var(--serif); font-weight:600; color:var(--ink); }
+.paper .meta,.wip .meta { font:400 .9375rem/1.5 var(--ui); color:var(--muted); }
+#research .research-fields { gap:clamp(14px,2vw,24px); }
+.research-fields .field-card {
+  display:block; min-height:0; padding:0; border:0; border-radius:13px;
+  background:var(--glass); box-shadow:0 0 0 1px var(--line); isolation:isolate;
+}
+.field-card .field-photo { display:block; width:100%; height:auto; aspect-ratio:1.65; object-fit:cover; }
+.field-card .field-copy { position:relative; padding:19px 20px 22px; }
+.research-fields .field-card h3 { margin:0 0 7px; font:455 1.32rem/1.22 var(--display); letter-spacing:-.012em; }
+.research-fields .field-scope { margin:0; max-width:none; font:400 .95rem/1.45 var(--ui); color:var(--muted); }
+.research-fields .field-card:hover { transform:translateY(-3px); }
+@media(max-width:640px) {
+  .field-card .field-photo { aspect-ratio:1.75; }
+  .field-card .field-copy { padding:16px 18px 18px; }
+}
+@media(prefers-reduced-motion:reduce) { .research-fields .field-card:hover { transform:none; } }
+
+.hero .hero-kicker { color:var(--warm-accent); letter-spacing:.15em; font-weight:500; }
+.hero .affiliation { color:var(--muted); }
+#research .statement-copy .research-statement { color:var(--ink); }
+:root[data-nav="dock"] .mobile-header .brand { font-family:var(--name-face); font-weight:400; }
+
+.hero h1 .name-divider { color:var(--rose-metal); opacity:.85; }
+.collaboration-email-trigger svg { color:inherit; }
+.field-card .field-copy { border-top:1px solid var(--line); }
+.hero .profile-links a,.collaboration-email-trigger { font-weight:520; }
+
+/* One color for destinations in the content, dock and email pickers. */
+:root a[href],
+:root[data-nav="dock"] .site-header nav a[href],
+:root[data-nav="dock"] .sidebar-resources a[href] { color:var(--blue); }
+:root a[href]:is(:hover,:focus-visible),
+:root[data-nav="dock"] .site-header nav a[href]:is(:hover,:focus-visible),
+:root[data-nav="dock"] .sidebar-resources a[href]:is(:hover,:focus-visible) { color:var(--link-hover); }
+:root[data-nav="dock"] .site-header a .nav-text,
+.research-fields .field-card h3,
+.profile-links a > span, .paper-links a > span { color:inherit; }
+.project-tags .project-field { color:var(--warm-accent); }
+
+#research .collaboration-note > span { color:var(--invitation-ink); }
+
+
+/* Paper titles use the reading color until the reader engages a link. */
+:root :is(.paper,.wip) h3 a[href] {
+  color:var(--ink);
+  text-decoration:none;
+}
+:root :is(.paper,.wip) h3 a[href]:is(:hover,:focus-visible,:active) {
+  color:var(--blue);
+  text-decoration:underline;
+  text-decoration-thickness:.065em;
+  text-underline-offset:.16em;
+}
+
+
