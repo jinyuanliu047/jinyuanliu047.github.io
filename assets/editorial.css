@@ -113,15 +113,22 @@
   text-wrap: pretty;
 }
 .award li + li { margin-top: .25em; }
+#research .statement-copy .research-statement { text-wrap: pretty; }
+@media (min-width: 960px) {
+  .statement-primary > span { display: inline-block; max-width: 100%; }
+}
+.paper details { --detail-size: .875rem; }
 .paper details > summary {
-  font: 500 1rem/1.5 var(--ui);
+  font: 500 var(--detail-size)/1.5 var(--ui);
   padding-block: .25rem;
 }
-.paper .abstract-body .description {
-  max-width: 72ch;
-  font: 400 1rem/1.6 var(--serif);
+.paper .abstract-body, .paper .abstract-body > p, .paper .conference-list {
+  max-width: none;
 }
-.paper .conference-list, .paper .previous-title { font-size: 1rem; }
+.paper .abstract-body .description {
+  font: 400 var(--detail-size)/1.6 var(--serif);
+}
+.paper .conference-list, .paper .previous-title { font-size: var(--detail-size); }
 @media (max-width: 959px) {
   .paper h3, .wip h3 { font-size: clamp(1.25rem, 2.5vw, 1.5rem); }
 }
