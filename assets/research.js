@@ -163,7 +163,7 @@
       context.font=css.fontWeight+' 24px '+css.fontFamily;
       size=Math.min(size,24*Math.min(h.clientWidth||available,available)/context.measureText(h.textContent).width);
     });
-    size=Math.floor(size*10)/10;
+    size=Math.max(18, Math.floor(size*10)/10);
     headings.forEach(function(h){h.style.fontSize=size+'px';});
   }
   var frame;

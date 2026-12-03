@@ -89,4 +89,38 @@
   text-underline-offset:.16em;
 }
 
-
+/* Research reading sizes and wrap points. */
+.paper h3, .wip h3 {
+  max-width: none;
+  white-space: normal;
+  text-wrap: balance;
+}
+.paper .award {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: .5em;
+  max-width: none;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.award ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.award li, .paper .abstract-body .description, .conference-list li {
+  text-wrap: pretty;
+}
+.award li + li { margin-top: .25em; }
+.paper details > summary {
+  font: 500 .875rem/1.5 var(--ui);
+  padding-block: .25rem;
+}
+.paper .abstract-body .description {
+  max-width: 72ch;
+  font: 400 1rem/1.6 var(--serif);
+}
+@media (max-width: 959px) {
+  .paper h3, .wip h3 { font-size: clamp(1.25rem, 2.5vw, 1.5rem); }
+}
